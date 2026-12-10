@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Обратная связь</title>
+</head>
+<body>
+  <header>
+    <h1>Обратная связь</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a> |
+    <a href="feedback.html">Обратная связь</a> |
+    <a href="../index.html">К списку работ</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Напишите мне</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Контакты</legend>
+          <label for="name">Имя:</label>
+          <input type="text" id="name" name="name" required><br>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required><br>
+          <label for="phone">Телефон:</label>
+          <input type="tel" id="phone" name="phone"><br>
+          <label for="birth">Дата рождения:</label>
+          <input type="date" id="birth" name="birth"><br>
+          <label for="site">Ваш сайт:</label>
+          <input type="url" id="site" name="site" placeholder="https://"><br>
+          <label for="coffee">Чашек кофе в день:</label>
+          <input type="number" id="coffee" name="coffee" min="0" max="15"><br>
+          <label for="time">Удобное время связи:</label>
+          <input type="time" id="time" name="time"><br>
+          <label for="color">Любимый цвет:</label>
+          <input type="color" id="color" name="color" value="#1a4fa3"><br>
+          <label for="pass">Пароль:</label>
+          <input type="password" id="pass" name="pass">
+        </fieldset>
+
+        <fieldset>
+          <legend>Сообщение</legend>
+          <label for="topic">Тема:</label>
+          <select id="topic" name="topic">
+            <option>Вопрос</option>
+            <option>Предложение</option>
+            <option>Отзыв</option>
+          </select><br>
+          Вы студент?
+          <input type="radio" name="student" value="yes" checked> Да
+          <input type="radio" name="student" value="no"> Нет<br>
+          Интересы:
+          <input type="checkbox" name="int" value="data"> Данные
+          <input type="checkbox" name="int" value="ai"> ИИ
+          <input type="checkbox" name="int" value="web"> Веб<br>
+          <label for="rate">Оценка сайта (1-10):</label>
+          <input type="range" id="rate" name="rate" min="1" max="10"><br>
+          <label for="msg">Текст:</label><br>
+          <textarea id="msg" name="msg" rows="5" cols="40"></textarea><br>
+          <label for="file">Файл:</label>
+          <input type="file" id="file" name="file">
+        </fieldset>
+
+        <input type="submit" value="Отправить">
+        <input type="reset" value="Очистить">
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Денис Морозов, НИУ ВШЭ</p>
+  </footer>
+</body>
+</html>
