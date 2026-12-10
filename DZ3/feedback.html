@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь · Денис Морозов</title>
+  <meta name="description" content="Форма обратной связи: напишите автору страницы.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- основная часть стилей во внешнем файле -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- несколько определений стилей прямо на странице -->
+  <style>
+    .notice { padding: 14px 18px; border-left: 5px solid #ffb703; border-radius: 10px; background: #fff8e1; color: #5b4300; }
+    [data-theme="dark"] .notice { background: #2b2410; color: #ffe39a; }
+    .skip-link:focus { top: 10px; }
+    @media print {
+      .site-header, .chat, #map, .map-meta, .site-footer { display: none !important; }
+      body { color: #000; background: #fff; }
+    }
+  </style>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Денис Морозов — на главную">
+        <span class="logo__mark" aria-hidden="true">В</span>
+        <span>Денис Морозов</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#about">Обо мне</a></li>
+          <li><a href="index.html#study">Учёба</a></li>
+          <li><a href="index.html#skills">Навыки</a></li>
+          <li><a href="index.html#map-section">Карта</a></li>
+          <li><a href="feedback.html" aria-current="page">Обратная связь</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+        <button class="icon-btn burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero" aria-labelledby="fb-title">
+      <div class="container">
+        <p class="eyebrow">Обратная связь</p>
+        <h1 id="fb-title">Напишите мне</h1>
+        <p class="lead">Есть вопрос, идея или отзыв о странице? Заполните форму. Поля со звёздочкой <span class="req">*</span> обязательны.</p>
+      </div>
+    </section>
+
+    <section aria-label="Форма обратной связи" style="padding-top: 24px;">
+      <div class="container form-layout">
+
+        <form id="feedback-form" action="#" method="post">
+
+          <fieldset>
+            <legend>О вас</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Имя <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required minlength="2" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" pattern="[0-9 +\-]{7,20}" autocomplete="tel">
+                <span class="hint">Необязательно</span>
+              </div>
+              <div class="field">
+                <label for="birthday">Дата рождения</label>
+                <input type="date" id="birthday" name="birthday" max="2026-12-31">
+              </div>
+              <div class="field">
+                <label for="city">Город</label>
+                <input type="text" id="city" name="city" list="cities" placeholder="Начните вводить…">
+                <datalist id="cities">
+                  <option value="Москва"></option>
+                  <option value="Санкт-Петербург"></option>
+                  <option value="Нижний Новгород"></option>
+                  <option value="Пермь"></option>
+                  <option value="Казань"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="role">Кто вы</label>
+                <select id="role" name="role">
+                  <option value="">— выберите —</option>
+                  <optgroup label="Учёба">
+                    <option>Студент</option>
+                    <option>Преподаватель</option>
+                  </optgroup>
+                  <optgroup label="Работа">
+                    <option>Работодатель или рекрутер</option>
+                    <option>Коллега-аналитик</option>
+                  </optgroup>
+                  <option>Другое</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ваше обращение</legend>
+            <div class="form-grid">
+              <div class="field field--wide">
+                <span class="label-like" id="topic-label" style="font-size: 14px; font-weight: 700;">Тема <span class="req">*</span></span>
+                <div class="chips" role="radiogroup" aria-labelledby="topic-label">
+                  <label class="chip"><input type="radio" name="topic" value="Вопрос" checked><span>Вопрос</span></label>
+                  <label class="chip"><input type="radio" name="topic" value="Сотрудничество"><span>Сотрудничество</span></label>
+                  <label class="chip"><input type="radio" name="topic" value="Отзыв о сайте"><span>Отзыв о сайте</span></label>
+                  <label class="chip"><input type="radio" name="topic" value="Другое"><span>Другое</span></label>
+                </div>
+              </div>
+
+              <div class="field field--wide">
+                <label for="rating">Оценка страницы: <output id="rating-out" for="rating">8 / 10</output></label>
+                <input type="range" id="rating" name="rating" min="1" max="10" step="1" value="8">
+              </div>
+
+              <div class="field">
+                <label for="coffee">Чашек кофе в день</label>
+                <input type="number" id="coffee" name="coffee" min="0" max="15" step="1" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="time">Удобное время для связи</label>
+                <input type="time" id="time" name="time">
+              </div>
+              <div class="field">
+                <label for="color">Любимый цвет</label>
+                <input type="color" id="color" name="color" value="#2f6bff">
+              </div>
+              <div class="field">
+                <label for="site">Ваш сайт</label>
+                <input type="url" id="site" name="site" placeholder="https://">
+              </div>
+
+              <div class="field field--wide">
+                <label for="message">Сообщение <span class="req">*</span></label>
+                <textarea id="message" name="message" maxlength="600" placeholder="Расскажите, чем могу помочь…" required minlength="10"></textarea>
+                <span class="hint"><span id="message-counter">0 / 600</span> символов</span>
+              </div>
+
+              <div class="field field--wide">
+                <label for="file">Прикрепить файл</label>
+                <input type="file" id="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt">
+                <span class="hint">PDF, PNG, JPG или TXT. Файл никуда не загружается.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Согласие</legend>
+            <div class="check-row">
+              <input type="checkbox" id="agree" name="agree" required>
+              <label for="agree">Согласен(на) на обработку данных <span class="req">*</span></label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="subscribe" name="subscribe" value="yes">
+              <label for="subscribe">Хочу получать новости о проектах</label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Отправить</button>
+            <button class="btn btn--ghost" type="reset">Очистить</button>
+          </div>
+
+          <div class="result" id="form-result" role="status" hidden>
+            <h2>Спасибо, всё получилось!</h2>
+            <p>Вот что содержит ваше обращение. Форма учебная, поэтому данные остались только в браузере:</p>
+            <dl id="result-list"></dl>
+          </div>
+        </form>
+
+        <aside class="card" aria-label="Подсказки">
+          <h3>Как это работает</h3>
+          <ol class="steps">
+            <li>Заполните обязательные поля.</li>
+            <li>Выберите тему и оцените страницу.</li>
+            <li>Нажмите «Отправить» и увидите результат.</li>
+          </ol>
+          <p class="notice">Форма учебная: <strong>на сервер ничего не отправляется</strong>.</p>
+          <hr>
+          <h4>Быстрее в чате</h4>
+          <p>Нажмите на круглую кнопку справа внизу, чтобы написать или записать <em>голосовое</em>.</p>
+          <ul class="square">
+            <li>Текстовые сообщения</li>
+            <li>Голосовые сообщения</li>
+            <li>Случайные ответы по ключевым словам</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section aria-labelledby="f-about">
+        <h4 id="f-about">О странице</h4>
+        <p style="max-width: 36ch; color: #b6caff;">Учебный проект по веб-разработке. Только HTML, CSS и JavaScript, без фреймворков.</p>
+      </section>
+      <nav aria-label="Навигация в подвале">
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#about">Обо мне</a></li>
+          <li><a href="index.html#study">Учёба</a></li>
+          <li><a href="feedback.html">Обратная связь</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h4>Где я</h4>
+        <p>НИУ ВШЭ<br>Прикладная математика<br><a href="https://www.hse.ru/" target="_blank" rel="noopener">hse.ru</a></p>
+      </address>
+      <small>© <time datetime="2026">2026</time> Денис Морозов · Сделано вручную на HTML, CSS и JS</small>
+    </div>
+  </footer>
+
+  <!-- Виртуальный чат с автором (фиктивный) -->
+  <aside class="chat" id="chat" aria-label="Виртуальный чат с автором страницы">
+    <button class="chat__fab" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="visually-hidden">Открыть чат с автором</span>
+    </button>
+
+    <section class="chat__panel" id="chat-panel" aria-label="Чат" hidden>
+      <header class="chat__head">
+        <img src="img/avatar.svg" alt="" width="42" height="42">
+        <div><strong>Денис Морозов</strong><small>на связи</small></div>
+        <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат">×</button>
+      </header>
+
+      <div class="chat__log" id="chat-log" role="log" aria-live="polite"></div>
+
+      <form class="chat__form" id="chat-form" autocomplete="off">
+        <button id="chat-mic" type="button" aria-label="Записать голосовое сообщение">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <input id="chat-input" type="text" placeholder="Напишите сообщение…" maxlength="300" aria-label="Сообщение">
+        <div class="chat__rec" id="chat-rec" hidden><i></i><span>Запись</span><span id="chat-rec-time">0:00</span></div>
+        <button type="submit" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </section>
+  </aside>
+</body>
+</html>
