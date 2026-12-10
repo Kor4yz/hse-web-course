@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Я — студент ВШЭ · Денис Морозов</title>
+  <meta name="description" content="Личная страница студента НИУ ВШЭ: прикладная математика, аналитика данных и ИИ-агенты.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+  <!-- основная часть стилей во внешнем файле -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- несколько определений стилей прямо на странице -->
+  <style>
+    .notice { padding: 14px 18px; border-left: 5px solid #ffb703; border-radius: 10px; background: #fff8e1; color: #5b4300; }
+    [data-theme="dark"] .notice { background: #2b2410; color: #ffe39a; }
+    .skip-link:focus { top: 10px; }
+    @media print {
+      .site-header, .chat, #map, .map-meta, .site-footer { display: none !important; }
+      body { color: #000; background: #fff; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Денис Морозов — на главную">
+        <span class="logo__mark" aria-hidden="true">В</span>
+        <span>Денис Морозов</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="index.html#about">Обо мне</a></li>
+          <li><a href="index.html#study">Учёба</a></li>
+          <li><a href="index.html#skills">Навыки</a></li>
+          <li><a href="index.html#map-section">Карта</a></li>
+          <li><a href="feedback.html">Обратная связь</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+        <button class="icon-btn burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Первый экран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__text">
+          <p class="eyebrow">Личная страница</p>
+          <h1 id="hero-title">Я — <span>студент ВШЭ</span></h1>
+          <p class="lead">Привет! Меня зовут <strong>Денис</strong>. Я учусь на <em>прикладной математике</em> в <abbr title="Национальный исследовательский университет «Высшая школа экономики»">НИУ ВШЭ</abbr> и хочу работать с данными: от продуктовой аналитики до ИИ-агентов.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#about">Узнать обо мне</a>
+            <a class="btn btn--ghost" href="feedback.html">Написать мне</a>
+          </div>
+          <ul class="stats" aria-label="Коротко о главном">
+            <li><strong>Математика</strong><span>основа всего</span></li>
+            <li><strong>Данные</strong><span>SQL и Python</span></li>
+            <li><strong>ИИ-агенты</strong><span>главный интерес</span></li>
+          </ul>
+        </div>
+        <figure class="hero__media">
+          <img src="img/hero.svg" width="640" height="520" alt="Иллюстрация: дашборд с графиками и сеть ИИ-агентов">
+          <figcaption class="hero__badge">Прикладная математика · НИУ ВШЭ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Обо мне</p>
+          <h2 id="about-title">Кто я и чем занимаюсь</h2>
+          <p>Коротко о том, почему я выбрал математику и куда хочу двигаться дальше.</p>
+        </header>
+
+        <div class="layout">
+          <article class="card prose">
+            <h3>Моя история</h3>
+            <p>Я выбрал прикладную математику, потому что мне нравится <mark class="hl">превращать данные в решения</mark>. Формулы на доске становятся по-настоящему интересными, когда за ними стоят реальные продукты и люди.</p>
+            <p>В университете я осваиваю математику, статистику и программирование. Например, математическое ожидание дискретной величины считается так: <var>E</var>[<var>X</var>] = Σ <var>x</var><sub>i</sub> · <var>p</var><sub>i</sub>, а дисперсия измеряет разброс: <var>σ</var><sup>2</sup> = <var>E</var>[(<var>X</var> − <var>E</var>[<var>X</var>])<sup>2</sup>].</p>
+            <p>Сейчас мой главный профессиональный интерес — <strong>продуктовая аналитика</strong> и <strong>ИИ-агенты</strong>. Я пишу запросы на <code>SQL</code>, анализирую данные на <code>Python</code> и пробую, как агенты справляются с реальными задачами. А ещё я <span style="font-variant: small-caps; font-weight: 700;">люблю разбираться</span>, почему что-то работает.</p>
+
+            <blockquote>
+              <p>Без данных вы просто ещё один человек со своим мнением.</p>
+              <footer>— приписывается <cite>У. Эдвардсу Демингу</cite></footer>
+            </blockquote>
+
+            <details>
+              <summary>Чем занимается продуктовый аналитик?</summary>
+              <p style="margin: 0; color: var(--muted);">Он помогает команде принимать решения: определяет метрики, проверяет гипотезы с помощью экспериментов и объясняет, что на самом деле происходит с продуктом. Быстро сохранить заметку можно сочетанием <kbd>Ctrl</kbd> + <kbd>S</kbd> 😉</p>
+            </details>
+          </article>
+
+          <aside class="card profile" aria-label="Краткая карточка">
+            <img src="img/avatar.svg" width="140" height="140" alt="Аватар Дениса Морозова">
+            <h3>Денис Морозов</h3>
+            <p style="margin-bottom: 0; color: var(--muted);">Студент НИУ ВШЭ</p>
+            <dl class="facts">
+              <dt>Вуз</dt><dd>НИУ ВШЭ</dd>
+              <dt>Программа</dt><dd>Прикладная математика</dd>
+              <dt>Интересы</dt><dd>Аналитика данных, ИИ-агенты</dd>
+              <dt>Цель</dt><dd>Продуктовая аналитика</dd>
+            </dl>
+            <hr>
+            <a class="btn btn--primary" href="feedback.html">Связаться</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Учёба -->
+    <section id="study" aria-labelledby="study-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Учёба</p>
+          <h2 id="study-title">Чему я учусь</h2>
+          <p>Основные направления, которые складываются в профессию аналитика.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <caption>Блоки знаний и зачем они нужны</caption>
+              <thead>
+                <tr><th scope="col">Блок</th><th scope="col">Что внутри</th><th scope="col">Зачем</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Математика</th><td>Анализ, линейная алгебра, дискретная математика</td><td>Язык для моделей</td></tr>
+                <tr><th scope="row">Вероятность и статистика</th><td>Теория вероятностей, матстатистика, A/B-тесты</td><td>Выводы на основе данных</td></tr>
+                <tr><th scope="row">Программирование</th><td>Python, SQL, основы веб-разработки</td><td>Автоматизация и прототипы</td></tr>
+                <tr><th scope="row">ИИ-агенты</th><td>LLM, инструменты, оценка качества</td><td>Новый класс продуктов</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">Список примерный: его можно дополнять по ходу учёбы.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Мой путь в аналитику</h3>
+            <ol class="timeline">
+              <li><strong>Математическая база</strong>Анализ, алгебра и вероятность дают строгое мышление.</li>
+              <li><strong>Данные и код</strong>SQL и Python превращают идеи в работающие расчёты.</li>
+              <li><strong>Продукт и эксперименты</strong>Метрики и A/B-тесты показывают, что действительно работает.</li>
+              <li><strong>ИИ-агенты</strong>Автоматизация рутины и новые инструменты для аналитики.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Навыки -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Навыки</p>
+          <h2 id="skills-title">Мой инструментарий</h2>
+        </header>
+
+        <div class="grid-2">
+          <div>
+            <h3>Технологии и методы</h3>
+            <ul class="tags">
+              <li>Python</li><li>SQL</li><li>Статистика</li><li>A/B-тесты</li>
+              <li>Визуализация данных</li><li>ИИ-агенты</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Что мне важно в работе</h3>
+            <ul class="check">
+              <li>Понимать <strong>зачем</strong> считается каждая цифра</li>
+              <li>Проверять гипотезы, а не верить на слово</li>
+              <li>Объяснять сложное простыми словами</li>
+              <li>Автоматизировать рутину, чтобы думать о главном</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section" aria-label="Девиз">
+      <div class="container">
+        <blockquote>
+          <p>Учиться, считать, проверять — и снова учиться.</p>
+        </blockquote>
+        <p style="color: var(--muted);"><small>Мой студенческий девиз</small></p>
+      </div>
+    </section>
+
+    <!-- Карта -->
+    <section id="map-section" aria-labelledby="map-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Карта</p>
+          <h2 id="map-title">Где я учусь</h2>
+          <p>Интерактивная карта на <a href="https://openlayers.org/" target="_blank" rel="noopener">OpenLayers</a>: двигайте, масштабируйте и нажимайте на маркер.</p>
+        </header>
+
+        <div id="map" role="region" aria-label="Интерактивная карта: расположение университета"></div>
+
+        <div class="map-meta">
+          <address>
+            <strong>НИУ ВШЭ</strong><br>
+            Москва, ул. Покровка, 11
+          </address>
+          <button class="btn btn--ghost" id="map-home" type="button">К университету</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section aria-labelledby="f-about">
+        <h4 id="f-about">О странице</h4>
+        <p style="max-width: 36ch; color: #b6caff;">Учебный проект по веб-разработке. Только HTML, CSS и JavaScript, без фреймворков.</p>
+      </section>
+      <nav aria-label="Навигация в подвале">
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#about">Обо мне</a></li>
+          <li><a href="index.html#study">Учёба</a></li>
+          <li><a href="feedback.html">Обратная связь</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h4>Где я</h4>
+        <p>НИУ ВШЭ<br>Прикладная математика<br><a href="https://www.hse.ru/" target="_blank" rel="noopener">hse.ru</a></p>
+      </address>
+      <small>© <time datetime="2026">2026</time> Денис Морозов · Сделано вручную на HTML, CSS и JS</small>
+    </div>
+  </footer>
+
+  <!-- Виртуальный чат с автором (фиктивный) -->
+  <aside class="chat" id="chat" aria-label="Виртуальный чат с автором страницы">
+    <button class="chat__fab" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="visually-hidden">Открыть чат с автором</span>
+    </button>
+
+    <section class="chat__panel" id="chat-panel" aria-label="Чат" hidden>
+      <header class="chat__head">
+        <img src="img/avatar.svg" alt="" width="42" height="42">
+        <div><strong>Денис Морозов</strong><small>на связи</small></div>
+        <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат">×</button>
+      </header>
+
+      <div class="chat__log" id="chat-log" role="log" aria-live="polite"></div>
+
+      <form class="chat__form" id="chat-form" autocomplete="off">
+        <button id="chat-mic" type="button" aria-label="Записать голосовое сообщение">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <input id="chat-input" type="text" placeholder="Напишите сообщение…" maxlength="300" aria-label="Сообщение">
+        <div class="chat__rec" id="chat-rec" hidden><i></i><span>Запись</span><span id="chat-rec-time">0:00</span></div>
+        <button type="submit" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </section>
+  </aside>
+</body>
+</html>
