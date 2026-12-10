@@ -1,21 +1,11 @@
 "use strict";
 
-/* =========================================================
-   «Я — студент ВШЭ» · JavaScript
-   Все функции объявлены здесь, а привязка обработчиков и работа
-   с DOM выполняются в обработчике window.onload (внизу файла).
-   ========================================================= */
-
-/* ---------- Вспомогательные функции ---------- */
-
-// Случайное целое число из диапазона [min, max]
 function rnd(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// Случайный элемент массива
 function pick(arr) {
   return arr[rnd(0, arr.length - 1)];
 }
@@ -41,10 +31,6 @@ function $$(selector, root) {
   return Array.from((root || document).querySelectorAll(selector));
 }
 
-/* ---------- Данные для чата ---------- */
-
-// Правила автоответов: если в сообщении встретилось слово, начинающееся
-// с одного из ключей, бот выбирает СЛУЧАЙНЫЙ ответ из списка replies.
 const BOT_RULES = [
   {
     keys: ["привет", "здравств", "добрый", "хай", "hello", "hey"],
@@ -129,10 +115,8 @@ const VOICE_REPLIES = [
   "Голосовое дошло 👍 Если хотите, продублируйте текстом — отвечу точнее."
 ];
 
-// Подбор ответа по ключевым словам
 function findReply(text) {
   const clean = text.toLowerCase().replace(/ё/g, "е");
-  // слова разделены пробелами, чтобы искать начало слова (в том числе из двух слов)
   const haystack = " " + clean.split(/[^a-zа-я0-9+#]+/).filter(Boolean).join(" ");
   const matched = BOT_RULES.filter(function (rule) {
     return rule.keys.some(function (key) {
@@ -143,7 +127,6 @@ function findReply(text) {
   return pick(rule ? rule.replies : FALLBACK_REPLIES);
 }
 
-/* ---------- Тема оформления ---------- */
 function initTheme() {
   const root = document.documentElement;
   const btn = $("#theme-toggle");
@@ -170,7 +153,6 @@ function initTheme() {
   }
 }
 
-/* ---------- Мобильное меню ---------- */
 function initNav() {
   const btn = $("#nav-toggle");
   const nav = $("#site-nav");
@@ -188,7 +170,6 @@ function initNav() {
   });
 }
 
-/* ---------- Плавное появление секций ---------- */
 function initReveal() {
   const blocks = $$("main > section:not(.hero):not(.page-hero)");
   if (!("IntersectionObserver" in window)) return;
@@ -208,8 +189,6 @@ function initReveal() {
   });
 }
 
-/* ---------- Интерактивная карта (OpenLayers) ---------- */
-// Поменяйте координаты и подпись на свои (долгота, широта)
 const MAP_POINT = {
   lon: 37.4097,
   lat: 55.8033,
@@ -264,7 +243,6 @@ function initMap() {
     view: view
   });
 
-  // клик по маркеру показывает / скрывает подсказку
   map.on("singleclick", function (evt) {
     const hit = map.hasFeatureAtPixel(evt.pixel);
     popup.setPosition(hit && !popup.getPosition() ? center : undefined);
@@ -273,7 +251,6 @@ function initMap() {
     map.getTargetElement().style.cursor = map.hasFeatureAtPixel(evt.pixel) ? "pointer" : "";
   });
 
-  // кнопка «вернуться к ВШЭ»
   const home = $("#map-home");
   if (home) {
     home.onclick = function () {
@@ -283,7 +260,6 @@ function initMap() {
   }
 }
 
-/* ---------- Виртуальный чат (фиктивный, ничего не отправляется) ---------- */
 function initChat() {
   const root = $("#chat");
   if (!root) return;
@@ -303,7 +279,6 @@ function initChat() {
     log.scrollTop = log.scrollHeight;
   }
 
-  // content: { text } или { audioUrl, seconds }
   function addMessage(who, content) {
     const msg = document.createElement("div");
     msg.className = "msg msg--" + who;
@@ -333,8 +308,6 @@ function initChat() {
     return msg;
   }
 
-  // Ответ «автора»: через случайную паузу и с индикатором набора текста.
-  // text === null означает, что пришло голосовое сообщение.
   function botReply(text) {
     const typing = document.createElement("div");
     typing.className = "msg msg--bot typing";
@@ -370,7 +343,6 @@ function initChat() {
     if (e.key === "Escape" && !panel.hidden) setOpen(false);
   });
 
-  // отправка текста
   form.onsubmit = function (e) {
     e.preventDefault();
     const text = input.value.trim();
@@ -380,7 +352,6 @@ function initChat() {
     botReply(text);
   };
 
-  /* --- голосовые сообщения (MediaRecorder) --- */
   let recorder = null;
   let stream = null;
   let chunks = [];
@@ -401,7 +372,6 @@ function initChat() {
   }
 
   mic.onclick = async function () {
-    // повторный клик — остановить запись и отправить
     if (recorder && recorder.state === "recording") {
       recorder.stop();
       return;
@@ -441,7 +411,6 @@ function initChat() {
   };
 }
 
-/* ---------- Форма обратной связи ---------- */
 const FIELD_LABELS = {
   name: "Имя",
   email: "Email",
@@ -481,7 +450,7 @@ function initFeedbackForm() {
   syncOutputs();
 
   form.onsubmit = function (e) {
-    e.preventDefault(); // форма учебная: на сервер ничего не уходит
+    e.preventDefault(); 
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -505,20 +474,18 @@ function initFeedbackForm() {
       resultList.append(dt, dd);
     });
 
-    form.reset();          // очищаем поля (onreset скрывает блок результата)
+    form.reset();         
     syncOutputs();
-    result.hidden = false; // ...поэтому показываем результат после сброса
+    result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   form.onreset = function () {
-    // после reset значения обновятся в следующем кадре
     setTimeout(syncOutputs, 0);
     result.hidden = true;
   };
 }
 
-/* ---------- Запуск: вся привязка событий и работа с DOM здесь ---------- */
 window.onload = function () {
   initTheme();
   initNav();
