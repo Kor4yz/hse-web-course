@@ -1,15 +1,3 @@
-/* =========================================================
-   «Я — студент ВШЭ» · основной файл стилей
-   Содержание:
-   1. Переменные и темы        7. Карточки, таблица, списки
-   2. Базовые стили            8. Карта
-   3. Шапка и навигация        9. Форма обратной связи
-   4. Первый экран (hero)     10. Чат
-   5. Кнопки                  11. Подвал
-   6. Секции и раскладка      12. Адаптивность (@media)
-   ========================================================= */
-
-/* ---------- 1. Переменные и темы ---------- */
 :root {
   --bg: #f4f6fb;
   --surface: #ffffff;
@@ -40,7 +28,6 @@
   --shadow: 0 12px 32px rgba(0, 0, 0, .35);
 }
 
-/* ---------- 2. Базовые стили ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -61,7 +48,6 @@ body {
 img, svg { max-width: 100%; }
 img { display: block; height: auto; }
 
-/* группировка селекторов */
 h1, h2, h3, h4 {
   margin: 0 0 .5em;
   font-weight: 800;
@@ -80,7 +66,6 @@ a:hover { color: var(--primary); }
 a:focus-visible,
 button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
 
-/* селектор атрибута + псевдоэлемент: стрелочка у внешних ссылок */
 main a[href^="http"]:not(.btn)::after { content: " ↗"; font-size: .8em; }
 
 ::selection { background: var(--accent-2); color: #111; }
@@ -106,7 +91,6 @@ hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
   padding: 10px 18px; border-radius: 10px; background: var(--accent-2); color: #111; font-weight: 700;
 }
 
-/* ---------- 3. Шапка и навигация ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: color-mix(in srgb, var(--surface) 85%, transparent);
@@ -143,7 +127,6 @@ hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
 .icon-btn:hover { background: var(--surface-2); transform: translateY(-2px); }
 .burger { display: none; }
 
-/* ---------- 4. Первый экран ---------- */
 .hero { padding: 64px 0 40px; }
 .hero .container { display: flex; align-items: center; gap: 48px; }
 .hero__text { flex: 1 1 52%; }
@@ -179,7 +162,6 @@ hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
 .stats strong { display: block; color: var(--primary); }
 .stats span { font-size: 14px; color: var(--muted); }
 
-/* ---------- 5. Кнопки ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px;
   border: 2px solid transparent; border-radius: 14px; cursor: pointer;
@@ -192,14 +174,13 @@ hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
 .btn--ghost { border-color: var(--accent); color: var(--accent); background: transparent; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ---------- 6. Секции и раскладка ---------- */
 main > section { padding: 56px 0; }
 main > section:nth-of-type(even) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
 
 .section-head { margin-bottom: 32px; }
 .section-head h2 { margin-top: 12px; }
-.section-head h2 + p { max-width: 60ch; color: var(--muted); }      /* соседний селектор */
-.section-head h2::before {                                           /* псевдоэлемент */
+.section-head h2 + p { max-width: 60ch; color: var(--muted); }      
+.section-head h2::before {                                           
   content: ""; display: block; width: 56px; height: 5px; margin-bottom: 14px;
   border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
@@ -210,14 +191,13 @@ main > section:nth-of-type(even) { background: color-mix(in srgb, var(--surface-
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; align-items: start; }
 
-/* ---------- 7. Карточки, таблица, списки ---------- */
 .card {
   padding: 28px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
   transition: transform .25s;
 }
 .card:hover { transform: translateY(-4px); }
-.card h3 ~ p { color: var(--text); }                                  /* общий сосед */
+.card h3 ~ p { color: var(--text); }                                  
 
 .prose > p:first-of-type::first-letter {
   float: left; padding-right: 10px; font-size: 3.4rem; line-height: .95; font-weight: 800; color: var(--accent);
@@ -254,7 +234,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 14%, var(--surface
 tbody tr:last-child td { border-bottom: 0; }
 tfoot td { font-size: 14px; color: var(--muted); }
 
-/* визуализация списков */
 .timeline { counter-reset: step; margin: 0 0 0 18px; padding: 0; list-style: none; border-left: 3px solid var(--border); }
 .timeline li { position: relative; padding: 0 0 26px 36px; counter-increment: step; }
 .timeline li:last-child { padding-bottom: 0; }
@@ -285,7 +264,6 @@ ul.square { list-style: square inside; padding-left: 0; }
 .quote-section blockquote { max-width: 760px; margin-inline: auto; border: 0; background: transparent; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
 .quote-section blockquote::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: var(--accent-2); }
 
-/* ---------- 8. Карта ---------- */
 #map { width: 100%; height: 420px; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface-2); }
 .map-fallback { padding: 24px; color: var(--muted); }
 .map-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
@@ -301,7 +279,6 @@ ul.square { list-style: square inside; padding-left: 0; }
 }
 address { font-style: normal; }
 
-/* ---------- 9. Форма обратной связи ---------- */
 .page-hero { padding: 56px 0 8px; }
 .page-hero h1 { margin: 14px 0 10px; font-size: clamp(2rem, 4vw, 3rem); }
 
@@ -362,7 +339,6 @@ output { font-weight: 800; color: var(--accent); }
 .result dt { font-weight: 800; }
 .result dd { margin: 0; overflow-wrap: anywhere; }
 
-/* ---------- 10. Чат ---------- */
 .chat__fab {
   position: fixed; right: 22px; bottom: 22px; z-index: 80;
   display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; cursor: pointer;
@@ -416,7 +392,6 @@ output { font-weight: 800; color: var(--accent); }
 @keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(214, 40, 57, .5); } 100% { box-shadow: 0 0 0 14px rgba(214, 40, 57, 0); } }
 
-/* ---------- 11. Подвал ---------- */
 .site-footer { margin-top: 40px; padding: 48px 0 28px; color: #d9e2ff; background: #0b1b46; }
 .site-footer .container { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
 .site-footer h4 { color: #fff; }
@@ -426,11 +401,9 @@ output { font-weight: 800; color: var(--accent); }
 .site-footer li { margin-bottom: 6px; }
 .site-footer small { display: block; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); color: #8fa4d8; }
 
-/* ---------- Появление блоков при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* ---------- 12. Адаптивность ---------- */
 @media (max-width: 900px) {
   .hero .container, .layout, .form-layout { flex-direction: column; }
   .layout > aside, .form-layout > aside { position: static; width: 100%; }
